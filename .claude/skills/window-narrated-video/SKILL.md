@@ -13,6 +13,7 @@ Narration text + one on-screen app window → a captioned, narrated `.mp4` of ju
 2. `build-narration.py` — concatenates the segment mp3s with gaps and writes a synced `narration.srt`.
 3. `record-window.sh` — reads the target window's bounds, screen-records **only that window** for the narration's length, then muxes narration + burns captions, and opens the result.
 4. `compose-stage.py` *(optional)* — instead of a plain window, drop the recording into a branded slide template (fits it inside a white "stage", fills `${...}` text tokens + a camera photo, captions below the stage). See Step 4.
+5. `compose-multi-stage.py` *(optional)* — alternate the template background across the video's length (≤4 changes; avatar background only at start + end). See Step 5.
 
 macOS only. Host terminal needs **Screen Recording** permission (System Settings → Privacy & Security → Screen Recording). Without it, capture is 0 frames.
 
@@ -99,6 +100,40 @@ python3 <SKILL>/scripts/compose-stage.py --config <OUT>/compose.json
   `"stage-bottom"` overlays the recording near the stage bottom. libass margins are converted from
   pixels internally (PlayResX≈384 / PlayResY≈288), so give sizes in real pixels via `size_px`.
 - A worked example lives in `output/lecture-0/` (`segments.json` + `compose.json`).
+
+## Step 5 — Alternate backgrounds across the video (optional)
+
+To make the **background change over the video's length** (while the same recording stays
+composited in each stage and captions stay continuous), use `compose-multi-stage.py`. It reuses
+`compose-stage.py`'s helpers and renders one per-segment clip per background, then concatenates.
+
+```
+python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
+```
+
+**Three hard rules — enforced in code (violations exit non-zero with a clear message):**
+1. **At most 4 background changes** (≤ 5 segments total).
+2. The **first AND last** segment MUST use the **avatar background**; every **middle** segment MUST NOT.
+3. (consequence of 2) the avatar — the photo in the camera box — is only visible at the **start and end**.
+
+`multi-compose.json` reuses the shared fields (`recording`, `narration`, `srt`, `out`, `out_width`,
+`fit`, `caption`) plus:
+```jsonc
+{
+  "avatar_background": "../../docs/backgrounds/stage-bg.png",  // the ONLY background with the avatar box
+  "boundaries": [30.6, 61.2],          // optional: N-1 cut times (s); omit => even split of narration
+  "segments": [                        // ordered; each = { background, overlays[] } (same overlay spec as Step 4)
+    { "background": "../../docs/backgrounds/stage-bg.png",   "overlays": [ /* avatar overlays */ ] },
+    { "background": "../../docs/backgrounds/stage-bg-3.png", "overlays": [] },
+    { "background": "../../docs/backgrounds/stage-bg.png",   "overlays": [ /* avatar overlays */ ] }
+  ]
+}
+```
+- Only backgrounds that HAVE a white stage can hold the recording. In `docs/backgrounds/`,
+  `stage-bg.png` (avatar), `stage-bg-3/4/5/7.png` have stages; `stage-bg-2.png` / `stage-bg-6.png`
+  are title/section cards (no stage) — don't use them as recording segments.
+- Worked example: `output/lecture-0/multi-compose.json` → `[avatar, stage-bg-3, avatar]`, output
+  `lecture-0-multi.mp4`. Intermediate clips land in `<OUT>/_multi_work/`.
 
 ## Notes / gotchas
 
