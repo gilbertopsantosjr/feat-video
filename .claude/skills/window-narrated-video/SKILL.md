@@ -80,6 +80,7 @@ python3 <SKILL>/scripts/compose-stage.py --config <OUT>/compose.json
   "out":        "final.mp4",
   "out_width":  1920,                      // final width; height follows the template aspect
   "fit":        "inside",                  // "inside" = letterbox, never crops; "cover" = fills, crops edges
+  "stage_pad":  5,                         // % inset on every stage edge (1-15, default 5); centers the recording
   "caption":    { "place": "below", "size_px": 34, "color": "FFFFFF", "outline": 2 },
   "overlays": [                            // optional: fill ${...} template tokens + drop a photo in
     { "type":"text",  "cover":[x0,y0,x1,y1], "pos":[x,y],   "text":"COURSE INTRODUCTION",
@@ -91,6 +92,8 @@ python3 <SKILL>/scripts/compose-stage.py --config <OUT>/compose.json
 }
 ```
 - **Stage auto-detect**: the widest solid-white rectangle. Override with `"stage":[x,y,w,h]` if needed.
+- **`stage_pad`** insets the recording by that % on every stage edge (1-15, default 5) and centers it,
+  so the recording keeps its aspect ratio (never stretched) with even breathing room inside the stage.
 - **`cover`** on a text overlay first paints over the old `${TOKEN}` with the template's dominant
   background color (whites/greens excluded from that estimate), then draws the new text. Override the
   fill per-overlay with `"bg":[r,g,b]`. `right:[x,y]` right-aligns to x; `track` adds letter-spacing.
@@ -117,7 +120,7 @@ python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
 3. (consequence of 2) the avatar — the photo in the camera box — is only visible at the **start and end**.
 
 `multi-compose.json` reuses the shared fields (`recording`, `narration`, `srt`, `out`, `out_width`,
-`fit`, `caption`) plus:
+`fit`, `stage_pad`, `caption`) plus:
 ```jsonc
 {
   "avatar_background": "../../docs/backgrounds/stage-bg.png",  // the ONLY background with the avatar box

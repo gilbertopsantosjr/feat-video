@@ -189,15 +189,20 @@ def main():
     Sx = round(sx * sf); Sy = round(sy * sf)
     Sw = round(sw * sf / 2) * 2; Sh = round(sh * sf / 2) * 2
 
+    # inset the recording inside the stage by stage_pad% on every edge, then center it
+    # (responsive, never stretched — the recording keeps its aspect ratio)
+    pad = min(15, max(1, cfg.get("stage_pad", 5))) / 100.0
+    px = round(Sw * pad); py = round(Sh * pad)
+    Ix, Iy = Sx + px, Sy + py
+    Iw = (Sw - 2 * px) // 2 * 2; Ih = (Sh - 2 * py) // 2 * 2
+
     fit = cfg.get("fit", "inside")
-    far = "decrease" if fit == "inside" else "increase"
     if fit == "inside":
-        scr = f"scale={Sw}:{Sh}:force_original_aspect_ratio=decrease"
-        ov_x = str(Sx)
-        ov_y = f"({Sy}+({Sh}-overlay_h)/2)"
+        scr = f"scale={Iw}:{Ih}:force_original_aspect_ratio=decrease"
     else:
-        scr = f"scale={Sw}:{Sh}:force_original_aspect_ratio=increase,crop={Sw}:{Sh}"
-        ov_x, ov_y = str(Sx), str(Sy)
+        scr = f"scale={Iw}:{Ih}:force_original_aspect_ratio=increase,crop={Iw}:{Ih}"
+    ov_x = f"({Ix}+({Iw}-overlay_w)/2)"
+    ov_y = f"({Iy}+({Ih}-overlay_h)/2)"
 
     cap = cfg.get("caption", {})
     size_px = cap.get("size_px", 34)

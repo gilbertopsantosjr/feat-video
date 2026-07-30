@@ -207,12 +207,17 @@ def main():
         Sx = round(sx * sf); Sy = round(sy * sf)
         Sw = round(sw * sf / 2) * 2; Sh = round(sh * sf / 2) * 2
 
+        # inset the recording inside the stage by stage_pad% on every edge, then center it
+        pad = min(15, max(1, cfg.get("stage_pad", 5))) / 100.0
+        px = round(Sw * pad); py = round(Sh * pad)
+        Ix, Iy = Sx + px, Sy + py
+        Iw = (Sw - 2 * px) // 2 * 2; Ih = (Sh - 2 * py) // 2 * 2
         if fit == "inside":
-            scr = f"scale={Sw}:{Sh}:force_original_aspect_ratio=decrease"
-            ov_x, ov_y = str(Sx), f"({Sy}+({Sh}-overlay_h)/2)"
+            scr = f"scale={Iw}:{Ih}:force_original_aspect_ratio=decrease"
         else:
-            scr = f"scale={Sw}:{Sh}:force_original_aspect_ratio=increase,crop={Sw}:{Sh}"
-            ov_x, ov_y = str(Sx), str(Sy)
+            scr = f"scale={Iw}:{Ih}:force_original_aspect_ratio=increase,crop={Iw}:{Ih}"
+        ov_x = f"({Ix}+({Iw}-overlay_w)/2)"
+        ov_y = f"({Iy}+({Ih}-overlay_h)/2)"
 
         seg_srt = write_window_srt(blocks, t0, t0 + rdur, os.path.join(work, f"cap_{i}.srt"))
         esrt = seg_srt.replace(":", r"\:")
