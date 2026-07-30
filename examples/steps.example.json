@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost:3000",
+  "steps": [
+    { "action": "wait", "selector": "body", "note": "Here's the app on first load." },
+    { "action": "click", "selector": "text=Sign in", "note": "We start by opening the sign-in screen." },
+    { "action": "type", "selector": "input[name=email]", "text": "demo@example.com", "note": "Enter the demo account email." },
+    { "action": "type", "selector": "input[name=password]", "text": "hunter2", "note": "And the password." },
+    { "action": "click", "selector": "button[type=submit]", "note": "Submit the login form." },
+    { "action": "assert", "selector": "h1", "text": "Dashboard", "note": "We land on the dashboard — the feature works end to end." }
+  ]
+}

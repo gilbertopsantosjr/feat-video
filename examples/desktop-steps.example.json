@@ -1,0 +1,12 @@
+{
+  "steps": [
+    { "action": "launch", "app": "Terminal", "note": "We open the terminal." },
+    { "action": "run", "command": "echo 'Feature demo: listing project files'", "note": "Print a short intro line." },
+    { "action": "run", "command": "ls -la", "note": "List the files in the current directory." },
+    { "action": "wait", "ms": 1500, "note": "Let the output settle on screen." },
+    { "action": "launch", "app": "Visual Studio Code", "note": "Now switch to VS Code." },
+    { "action": "key", "key": "p", "modifiers": ["command", "shift"], "note": "Open the command palette." },
+    { "action": "keys", "text": "Toggle Terminal", "note": "Search for the terminal command." },
+    { "action": "key", "key": "return", "note": "Run it — the feature is now visible." }
+  ]
+}
