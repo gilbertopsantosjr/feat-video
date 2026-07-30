@@ -1,6 +1,6 @@
 ---
 name: window-narrated-video
-description: Turn a narration file into a narrated screen-recording of a single macOS app window (e.g. iTerm2, VS Code, a browser), with burned-in captions synced to the narration. Use when the user asks to "record a window", "make a narrated video of this terminal/app", "screen-record just this window with voiceover", or references narrating a lecture/demo over a live app window. Records ONE window region (not the whole screen) by cropping the display capture to the window's bounds. macOS only.
+description: Turn a narration file into a narrated screen-recording of a single macOS app window (e.g. iTerm2, VS Code, a browser), with burned-in captions synced to the narration, optionally composited into a branded slide TEMPLATE (fits the recording inside a white "stage" with a centered pad, fills ${...} text tokens + a camera/avatar photo) and with the background ALTERNATING across the video length via smooth crossfades. Use when the user asks to "record a window", "make a narrated video of this terminal/app", "screen-record just this window with voiceover", "put the recording into a slide/lecture background", "alternate/change backgrounds during the video", "add transitions between backgrounds", or references narrating a lecture/demo over a live app window. Records ONE window region (not the whole screen) by cropping the display capture to the window's bounds. macOS only.
 license: MIT
 ---
 
