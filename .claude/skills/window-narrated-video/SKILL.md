@@ -1,6 +1,6 @@
 ---
 name: window-narrated-video
-description: Turn a narration file into a narrated screen-recording of a single macOS app window (e.g. iTerm2, VS Code, a browser), with burned-in captions synced to the narration, optionally composited into a branded slide TEMPLATE (fits the recording inside a white "stage" with a centered pad, fills ${...} text tokens + a camera/avatar photo) and with the background ALTERNATING across the video length via smooth crossfades. Use when the user asks to "record a window", "make a narrated video of this terminal/app", "screen-record just this window with voiceover", "put the recording into a slide/lecture background", "alternate/change backgrounds during the video", "add transitions between backgrounds", or references narrating a lecture/demo over a live app window. Records ONE window region (not the whole screen) by cropping the display capture to the window's bounds. macOS only.
+description: Turn a narration file into a narrated screen-recording of a single macOS app window (e.g. iTerm2, VS Code, a browser), with burned-in captions synced to the narration, optionally composited into a branded slide TEMPLATE (fits the recording inside a white "stage" with a centered pad, fills ${...} text tokens + a camera/avatar photo) and with the background ALTERNATING across the video length via smooth crossfades. Use when the user asks to "record a window", "make a narrated video of this terminal/app", "screen-record just this window with voiceover", "put the recording into a slide/lecture background", "alternate/change backgrounds during the video", "add transitions between backgrounds", "add an intro/outro title slide with fade in/out", or references narrating a lecture/demo over a live app window. Records ONE window region (not the whole screen) by cropping the display capture to the window's bounds. macOS only.
 license: MIT
 ---
 
@@ -125,6 +125,8 @@ python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
 {
   "avatar_background": "../../docs/backgrounds/stage-bg.png",  // the ONLY background with the avatar box
   "boundaries": [30.6, 61.2],          // optional: N-1 cut times (s); omit => even split of narration
+  "intro": { "image":"intro-slide.png", "duration":2, "fade":0.5 },   // optional bookend, fades through black
+  "outro": { "image":"outro-slide.png", "duration":2, "fade":0.5 },   // optional bookend, fades through black
   "segments": [                        // ordered; each = { background, overlays[] } (same overlay spec as Step 4)
     { "background": "../../docs/backgrounds/stage-bg.png",   "overlays": [ /* avatar overlays */ ] },
     { "background": "../../docs/backgrounds/stage-bg-3.png", "overlays": [] },
@@ -135,8 +137,11 @@ python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
 - Only backgrounds that HAVE a white stage can hold the recording. In `docs/backgrounds/`,
   `stage-bg.png` (avatar), `stage-bg-3/4/5/7.png` have stages; `stage-bg-2.png` / `stage-bg-6.png`
   are title/section cards (no stage) — don't use them as recording segments.
-- Worked example: `output/lecture-0/multi-compose.json` → `[avatar, stage-bg-3, avatar]`, output
-  `lecture-0-multi.mp4`. Intermediate clips land in `<OUT>/_multi_work/`.
+- **`intro` / `outro`** (optional): a 2s title/closing slide (any styled PNG) fading in/out through
+  black; the main video's edges are also faded to black so every seam is a clean dissolve. Generate
+  the slides in your template style (e.g. via an image model) — see `docs/backgrounds/intro-slide.png`.
+- Worked example: `output/lecture-0/multi-compose.json` → intro + `[avatar, stage-bg-3, avatar]` + outro,
+  output `lecture-0-multi.mp4`. Intermediate clips land in `<OUT>/_multi_work/`.
 
 ## Notes / gotchas
 

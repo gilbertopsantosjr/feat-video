@@ -266,9 +266,52 @@ def main():
         subprocess.check_call([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                                "-i", listf, "-c", "copy", assembled])
 
+    intro, outro = cfg.get("intro"), cfg.get("outro")
+    core = out if not (intro or outro) else os.path.join(work, "core.mp4")
     subprocess.check_call([FFMPEG, "-y", "-loglevel", "error", "-i", assembled, "-i", narration,
                            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
-                           "-b:a", "192k", "-shortest", out])
+                           "-b:a", "192k", "-shortest", core])
+
+    # optional bookends: fade-in/out title & closing slides through black, main edges faded too
+    if intro or outro:
+        cdur = CS.dur(core)
+        fo = round(cdur - 0.4, 3)
+        mfaded = os.path.join(work, "main_faded.mp4")
+        subprocess.check_call(
+            [FFMPEG, "-y", "-loglevel", "error", "-i", core,
+             "-vf", f"fade=t=in:st=0:d=0.4,fade=t=out:st={fo}:d=0.4,format=yuv420p",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+             "-c:a", "aac", "-b:a", "192k", mfaded])
+
+        def make_slide(spec, name):
+            img = rp(spec["image"])
+            d = float(spec.get("duration", 2))
+            fd = float(spec.get("fade", 0.5))
+            fout = round(d - fd, 3)
+            p = os.path.join(work, f"{name}.mp4")
+            vf = (f"scale={ow}:{oh},fps=30,format=yuv420p,setsar=1,"
+                  f"fade=t=in:st=0:d={fd},fade=t=out:st={fout}:d={fd}")
+            subprocess.check_call(
+                [FFMPEG, "-y", "-loglevel", "error", "-loop", "1", "-i", img,
+                 "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(d),
+                 "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
+                 "-c:a", "aac", "-b:a", "192k", p])
+            return p
+
+        seq = []
+        if intro:
+            seq.append(make_slide(intro, "intro"))
+        seq.append(mfaded)
+        if outro:
+            seq.append(make_slide(outro, "outro"))
+        listf = os.path.join(work, "bookend.txt")
+        with open(listf, "w") as f:
+            for p in seq:
+                f.write(f"file '{p}'\n")
+        subprocess.check_call([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                               "-i", listf, "-c", "copy", out])
+        print(f"✅ bookends: intro={'yes' if intro else 'no'} outro={'yes' if outro else 'no'}")
+
     print(f"OUT={out}\nsegments={n} changes={n-1} transition={xf}s "
           f"boundaries={[round(t,1) for t in times]}")
 
