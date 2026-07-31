@@ -102,7 +102,8 @@ python3 <SKILL>/scripts/compose-stage.py --config <OUT>/compose.json
 - **Caption placement**: `"below"` sits in the band under the stage (clear of the recording);
   `"stage-bottom"` overlays the recording near the stage bottom. libass margins are converted from
   pixels internally (PlayResX≈384 / PlayResY≈288), so give sizes in real pixels via `size_px`.
-- A worked example lives in `output/lecture-0/` (`segments.json` + `compose.json`).
+- Worked example configs live in `examples/` (`segments.json`, `compose.json`) — copy one next to
+  your own recording/narration and adjust the relative paths.
 
 ## Step 5 — Alternate backgrounds across the video (optional)
 
@@ -140,8 +141,8 @@ python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
 - **`intro` / `outro`** (optional): a 2s title/closing slide (any styled PNG) fading in/out through
   black; the main video's edges are also faded to black so every seam is a clean dissolve. Generate
   the slides in your template style (e.g. via an image model) — see `docs/backgrounds/intro-slide.png`.
-- Worked example: `output/lecture-0/multi-compose.json` → intro + `[avatar, stage-bg-3, avatar]` + outro,
-  output `lecture-0-multi.mp4`. Intermediate clips land in `<OUT>/_multi_work/`.
+- Worked example: `examples/multi-compose.json` → intro + `[avatar, stage-bg-3, avatar]` + outro.
+  Intermediate clips land in `<OUT>/_multi_work/`.
 
 ## Notes / gotchas
 

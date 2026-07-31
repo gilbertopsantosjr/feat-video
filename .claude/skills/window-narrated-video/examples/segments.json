@@ -1,0 +1,12 @@
+[
+  { "file": "narration/tts_Every_20260730_210407.mp3", "caption": "Every time an incident arrives, a human has to decide its priority." },
+  { "file": "narration/tts_That__20260730_210410.mp3", "caption": "That takes experience, context, and time." },
+  { "file": "narration/tts_What__20260730_210413.mp3", "caption": "What if the platform could suggest a priority automatically, explain its\nreasoning, and log every decision for audit?" },
+  { "file": "narration/tts_This__20260730_210417.mp3", "caption": "This is the Incident Priority Advisor — the example feature this course\nis built around." },
+  { "file": "narration/tts_But_t_20260730_210420.mp3", "caption": "Not about incident priority — about how an AI framework turns a raw\nrequirement into a tested proof of concept, decomposed into nine phases." },
+  { "file": "narration/tts_Nine__20260730_210427.mp3", "caption": "Nine phases. Seven agents. One pipeline. Requirement, architecture,\nimplementation, testing, review, to a pull request for human approval." },
+  { "file": "narration/tts_Each__20260730_210432.mp3", "caption": "Each phase has a gate — machine-readable sentinel lines the\norchestrator reads, not prose it has to interpret." },
+  { "file": "narration/tts_By_th_20260730_210435.mp3", "caption": "By the end, you'll have watched every phase run for real on a ServiceNow\ndev instance, producing a real incident-priority widget." },
+  { "file": "narration/tts_So_he_20260730_210439.mp3", "caption": "How much of your daily work is mechanical coordination between phases —\nwaiting for one step to finish before the next can start?" },
+  { "file": "narration/tts_That__20260730_210444.mp3", "caption": "That coordination is exactly what this framework automates." }
+]
