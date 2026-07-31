@@ -1,6 +1,6 @@
 ---
 name: window-narrated-video
-description: Turn a narration file into a narrated screen-recording of a single macOS app window (e.g. iTerm2, VS Code, a browser), with burned-in captions synced to the narration, optionally composited into a branded slide TEMPLATE (fits the recording inside a white "stage" with a centered pad, fills ${...} text tokens + a camera/avatar photo) and with the background ALTERNATING across the video length via smooth crossfades. Use when the user asks to "record a window", "make a narrated video of this terminal/app", "screen-record just this window with voiceover", "put the recording into a slide/lecture background", "alternate/change backgrounds during the video", "add transitions between backgrounds", "add an intro/outro title slide with fade in/out", or references narrating a lecture/demo over a live app window. Records ONE window region (not the whole screen) by cropping the display capture to the window's bounds. macOS only.
+description: Turn a narration file into a narrated screen-recording of a single macOS app window (e.g. iTerm2, VS Code, a browser), with burned-in captions synced to the narration, optionally composited into a branded slide TEMPLATE (fits the recording inside a white "stage" with a centered pad, fills ${...} text tokens + a camera/avatar photo) and with the background ALTERNATING across the video length via smooth crossfades. Use when the user asks to "record a window", "make a narrated video of this terminal/app", "screen-record just this window with voiceover", "put the recording into a slide/lecture background", "alternate/change backgrounds during the video", "add transitions between backgrounds", "add an intro/outro title slide with fade in/out", "mix generated slides with a screen recording into one lecture (hybrid)", or references narrating a lecture/demo over a live app window. Records ONE window region (not the whole screen) by cropping the display capture to the window's bounds. macOS only.
 license: MIT
 ---
 
@@ -14,6 +14,7 @@ Narration text + one on-screen app window → a captioned, narrated `.mp4` of ju
 3. `record-window.sh` — reads the target window's bounds, screen-records **only that window** for the narration's length, then muxes narration + burns captions, and opens the result.
 4. `compose-stage.py` *(optional)* — instead of a plain window, drop the recording into a branded slide template (fits it inside a white "stage", fills `${...}` text tokens + a camera photo, captions below the stage). See Step 4.
 5. `compose-multi-stage.py` *(optional)* — alternate the template background across the video's length (≤4 changes; avatar background only at start + end). See Step 5.
+6. `compose-hybrid.py` *(optional)* — one lecture that MIXES full-frame generated slides with recording scenes (screen recording composited into a stage template, optionally + a presenter photo). See Step 6.
 
 macOS only. Host terminal needs **Screen Recording** permission (System Settings → Privacy & Security → Screen Recording). Without it, capture is 0 frames.
 
@@ -144,6 +145,32 @@ python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
 - Worked example: `examples/multi-compose.json` → intro + `[avatar, stage-bg-3, avatar]` + outro.
   Intermediate clips land in `<OUT>/_multi_work/`.
 
+## Step 6 — Hybrid: mix slides with recording scenes (optional)
+
+When a lecture is **mostly slides with one (or a few) real recording moments** — e.g. a narrated
+cold-open where most scenes are generated title/diagram slides and only one scene shows a live
+terminal — use `compose-hybrid.py`. Each scene is either a full-frame **slide** or a **rec** scene
+(a screen recording composited into a stage template, optionally with a presenter photo in a camera
+box). Bookends, one global caption pass, and the narration mux are handled for you.
+
+```
+python3 <SKILL>/scripts/compose-hybrid.py --config <OUT>/hybrid-compose.json
+```
+
+- Every scene lists the **1-based narration segments** it covers; scene durations are derived from
+  `narration.srt`, so re-synthesizing a segment (which shifts timings) reflows the whole video with
+  no manual re-timing. Every segment must be covered by exactly one scene, in order.
+- **slide** scene: `{ "type":"slide", "image":"slides/s1.png", "segments":[1,2] }` — the PNG fills
+  the frame (make/keep a dark lower band for captions).
+- **rec** scene: `{ "type":"rec", "background":"stage-bg.png", "segments":[8], "overlays":[…],
+  "camera":{ "box":[x0,y0,x1,y1], "path":"avatar.png", "pad":5 } }` — the recording is fit inside the
+  detected stage (via `stage_pad`); `overlays` fill `${…}` tokens (same spec as Step 4); the optional
+  `camera` drops a presenter photo into a box, **fit INSIDE it (never cropped/stretched), centered,
+  with a 1-15% edge `pad`** so faces are never clipped and the template frame shows around the photo.
+- `intro`/`outro` bookends fade through black; the main body's edges fade too, so every seam is clean.
+- Worked example: `examples/hybrid-compose.json` → intro + `[4 slides, 1 avatar-stage recording,
+  1 slide]` + outro. Intermediate clips land in `<OUT>/_hybrid_work/`.
+
 ## Notes / gotchas
 
 - **Fixed crop**: the window is captured where it sat at record start. Moving/resizing it mid-take breaks the framing.
@@ -151,3 +178,15 @@ python3 <SKILL>/scripts/compose-multi-stage.py --config <OUT>/multi-compose.json
 - **Whole screen leaks**: this skill deliberately crops to one window so the rest of the desktop is never in frame — do not fall back to full-screen capture unless the user asks.
 - **No-driving**: this records the window *as-is*; it does not type into or click the app. For a driven walkthrough use feat-video's `record-desktop` instead.
 - Reuse across runs: narration + srt are independent of the capture, so re-record (moved window, wrong content) without re-synthesizing — just rerun Step 3.
+- **Camera/avatar photos**: always place a presenter photo with `"fit":"inside"` + a `pad` (never
+  `"cover"`), so the whole face fits centered inside the box with breathing room and is never clipped.
+  `"cover"` fills the box and crops the edges — reserve it for full-bleed stage art, not head shots.
+- **Don't hard-code counts**: if a number may change later (e.g. "nine phases", "seven agents"),
+  generalize it in BOTH the slide text and the narration ("phases", "a series of phases") — a spoken
+  count is baked into the audio, so fixing only the slide leaves the voice contradicting it.
+- **ElevenLabs key / 401**: the MCP reads `ELEVENLABS_API_KEY` from the environment it was **launched**
+  with. A later shell `export`, a `! export` (throwaway subshell), or a `/mcp` reconnect does NOT reach
+  an already-running server — it keeps returning `401 invalid_api_key`. Fixes: (a) set the key in the
+  shell that launches the host, then relaunch; or (b) call the ElevenLabs REST TTS endpoint directly
+  with the key for this session (`POST /v1/text-to-speech/<voice_id>?output_format=mp3_44100_128`,
+  header `xi-api-key`). Note `eleven_v3` rejects `previous_text`/`next_text` over REST — omit them.

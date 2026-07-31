@@ -23,9 +23,13 @@ compose.json (all coords in the TEMPLATE's native pixels):
       "font":"arial_narrow_bold", "size":150, "color":[255,255,255] },
     { "type":"text", "cover":[x0,y0,x1,y1], "right":[x,y], "text":"LECTURE 0",
       "font":"menlo", "size":46, "color":[99,208,79], "track":8 },
-    { "type":"image", "box":[x0,y0,x1,y1], "path":"<photo.png>", "fit":"cover" }
+    { "type":"image", "box":[x0,y0,x1,y1], "path":"<photo.png>", "fit":"cover" },
+    { "type":"image", "box":[x0,y0,x1,y1], "path":"<avatar.png>", "fit":"inside", "pad":5 }
   ]
 }
+image overlay fit: "cover" fills the box and crops overflow; "inside" fits the WHOLE photo inside
+the box (never cropped/stretched), centered, with a 0-15% edge "pad" so the template frame shows
+around it — use "inside" for camera/avatar boxes so faces are never clipped.
 Every overlay is optional — omit "overlays" to just fit the recording + captions.
 """
 import json, os, subprocess, sys, shutil
@@ -141,15 +145,28 @@ def bake_overlays(im, overlays):
             bw, bh = bx1 - bx0, by1 - by0
             ph = Image.open(ov["path"]).convert("RGB")
             pw, phh = ph.size
-            if ov.get("fit", "cover") == "cover":
-                s = max(bw / pw, bh / phh)
+            fit = ov.get("fit", "cover")
+            if fit == "inside":
+                # contain: fit the WHOLE photo inside the box (never cropped, never stretched),
+                # centered, with a 0-15% edge pad; the template's box background shows around it
+                # (same responsive rule as the stage window-fit). Use for camera/avatar boxes.
+                pad = min(15, max(0, ov.get("pad", 5))) / 100.0
+                ipx, ipy = round(bw * pad), round(bh * pad)
+                iw, ih = bw - 2 * ipx, bh - 2 * ipy
+                s = min(iw / pw, ih / phh)
+                nw, nh = max(1, int(pw * s)), max(1, int(phh * s))
+                ph = ph.resize((nw, nh))
+                ox = bx0 + ipx + (iw - nw) // 2
+                oy = by0 + ipy + (ih - nh) // 2
+                im.paste(ph, (ox, oy))
             else:
-                s = min(bw / pw, bh / phh)
-            ph = ph.resize((int(pw * s), int(phh * s)))
-            nw, nh = ph.size
-            lft, top = (nw - bw) // 2, (nh - bh) // 2
-            ph = ph.crop((lft, top, lft + bw, top + bh))
-            im.paste(ph, (bx0, by0))
+                # cover: fill the box, cropping overflow (edges lost)
+                s = max(bw / pw, bh / phh) if fit == "cover" else min(bw / pw, bh / phh)
+                ph = ph.resize((int(pw * s), int(phh * s)))
+                nw, nh = ph.size
+                lft, top = (nw - bw) // 2, (nh - bh) // 2
+                ph = ph.crop((lft, top, lft + bw, top + bh))
+                im.paste(ph, (bx0, by0))
 
 
 def dur(path):

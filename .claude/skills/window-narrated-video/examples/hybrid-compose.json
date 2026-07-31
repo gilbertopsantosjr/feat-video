@@ -1,0 +1,31 @@
+{
+  "recording":  "iterm_raw.mp4",
+  "narration":  "narration.mp3",
+  "srt":        "narration.srt",
+  "out":        "lecture-0.mp4",
+  "out_width":  1920,
+  "out_height": 1080,
+  "stage_pad":  5,
+  "caption":    { "size_px": 34, "margin_px": 150, "band_px": 70, "color": "FFFFFF", "outline": 2 },
+  "intro":      { "image": "../../docs/backgrounds/intro-slide.png", "duration": 2, "fade": 0.5 },
+  "outro":      { "image": "../../docs/backgrounds/outro-slide.png", "duration": 2, "fade": 0.5 },
+  "scenes": [
+    { "type": "slide", "image": "slides/s1-hook.png",     "segments": [1, 2] },
+    { "type": "slide", "image": "slides/s2-feature.png",  "segments": [3, 4] },
+    { "type": "slide", "image": "slides/s3-pipeline.png", "segments": [5, 6] },
+    { "type": "slide", "image": "slides/s4-gate.png",     "segments": [7] },
+    { "type": "rec",   "background": "../../docs/backgrounds/stage-bg.png", "segments": [8],
+      "overlays": [
+        { "type": "text", "cover": [880, 1050, 1580, 1210], "pos": [900, 1080], "text": "",
+          "font": "menlo", "size": 10, "color": [255, 255, 255], "bg": [255, 255, 255] },
+        { "type": "text", "cover": [150, 120, 980, 255], "pos": [160, 150], "text": "COURSE INTRO",
+          "font": "arial_narrow_bold", "size": 95, "color": [255, 255, 255] },
+        { "type": "text", "cover": [3230, 150, 3660, 250], "right": [3620, 190], "text": "LECTURE 0",
+          "font": "menlo", "size": 42, "color": [99, 208, 79], "track": 6 },
+        { "type": "text", "cover": [3005, 1860, 3730, 1950], "pos": [3011, 1875], "text": "COURSE INTRODUCTION",
+          "font": "menlo", "size": 28, "color": [99, 208, 79], "track": 2 }
+      ],
+      "camera": { "box": [3025, 368, 3705, 972], "path": "../../docs/avatar/AI-profile.png", "pad": 5 } },
+    { "type": "slide", "image": "slides/s5-closing.png", "segments": [9, 10] }
+  ]
+}
