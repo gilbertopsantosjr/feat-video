@@ -1,0 +1,45 @@
+{
+  "recording":  "screen_win.mp4",
+  "narration":  "narration.mp3",
+  "srt":        "narration.srt",
+  "out":        "lecture-0-multi.mp4",
+  "out_width":  1920,
+  "fit":        "inside",
+  "caption":    { "place": "below", "size_px": 34, "color": "FFFFFF", "outline": 2 },
+  "avatar_background": "../../docs/backgrounds/stage-bg.png",
+
+  "intro": { "image": "../../docs/backgrounds/intro-slide.png", "duration": 2, "fade": 0.5 },
+  "outro": { "image": "../../docs/backgrounds/outro-slide.png", "duration": 2, "fade": 0.5 },
+
+  "_avatar_overlays": "reused for the first & last (avatar) segments",
+  "segments": [
+    {
+      "background": "../../docs/backgrounds/stage-bg.png",
+      "overlays": [
+        { "type": "text", "cover": [150, 112, 900, 258], "pos": [163, 108],
+          "text": "COURSE INTRODUCTION", "font": "arial_narrow_bold", "size": 150, "color": [255, 255, 255] },
+        { "type": "text", "cover": [3320, 160, 3680, 236], "right": [3666, 172],
+          "text": "LECTURE 0", "font": "menlo", "size": 46, "color": [99, 208, 79], "track": 8 },
+        { "type": "text", "cover": [2965, 1852, 3600, 1948], "pos": [2970, 1868],
+          "text": "AI-ASSISTED SDD PIPELINE", "font": "menlo", "size": 36, "color": [150, 170, 176], "track": 5 },
+        { "type": "image", "box": [3085, 362, 3672, 948], "path": "../../docs/avatar/AI-profile.png", "fit": "cover" }
+      ]
+    },
+    {
+      "background": "../../docs/backgrounds/stage-bg-3.png",
+      "overlays": []
+    },
+    {
+      "background": "../../docs/backgrounds/stage-bg.png",
+      "overlays": [
+        { "type": "text", "cover": [150, 112, 900, 258], "pos": [163, 108],
+          "text": "COURSE INTRODUCTION", "font": "arial_narrow_bold", "size": 150, "color": [255, 255, 255] },
+        { "type": "text", "cover": [3320, 160, 3680, 236], "right": [3666, 172],
+          "text": "LECTURE 0", "font": "menlo", "size": 46, "color": [99, 208, 79], "track": 8 },
+        { "type": "text", "cover": [2965, 1852, 3600, 1948], "pos": [2970, 1868],
+          "text": "AI-ASSISTED SDD PIPELINE", "font": "menlo", "size": 36, "color": [150, 170, 176], "track": 5 },
+        { "type": "image", "box": [3085, 362, 3672, 948], "path": "../../docs/avatar/AI-profile.png", "fit": "cover" }
+      ]
+    }
+  ]
+}

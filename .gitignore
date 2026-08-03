@@ -1,0 +1,280 @@
+metadata/
+dist/
+.now/
+node_modules/
+@types/
+.DS_Store
+*.iml
+.idea/
+.claude
+.claude/*
+.windsurf/
+.agents
+generated/
+*/generated/*
+.DS_Store
+*/.DS_Store
+*.log
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# npm
+npm-debug.log*
+npm-error.log*
+npm-shrinkwrap.json
+package-lock.json
+
+# Yarn
+yarn-debug.log*
+yarn-error.log*
+yarn-integrity
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# PNPM
+pnpm-debug.log*
+pnpm-error.log*
+
+# Bun
+bun.lockb
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+/build
+/dist
+/out
+/.next
+/coverage
+
+# Testing
+/coverage
+.nyc_output
+.jest_cache
+*.lcov
+.mocharc.json
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settingsfolder/
+*.sublime-workspace
+*.sublime-project
+.netbeans/
+.cache/
+.parcel-cache
+.eslintcache
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE Extensions
+.vscode/extensions.json
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+
+# WebStorm
+.idea/*
+*.iml
+
+# Sublime Text
+.sublime-project
+.sublime-workspace
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs
+logs
+*.log
+lerna-debug.log*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Dependency directories
+jspm_packages/
+
+# Production files to ignore
+.cache/
+dist/
+build/
+
+# Runtime files
+.pids
+*.pid
+*.seed
+*.pid.lock
+
+# Storybook
+/storybook-static
+
+# Turbopack
+.next/turbo
+
+# Misc
+.env*.local
+.vercel
+.output
+.nuxt
+.cache
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Bundle analysis
+.size-snapshot.json
+report.html
+report.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Prettier
+.prettierignore
+
+# Docker
+.dockerignore
+
+# Git
+.git/
+
+# Node version manager
+.nvmrc
+.node-version
+
+# Local development
+.local
+.env.local.backup
+config.local.js
+config.development.local.js
+
+# IDE workspace settings (but keep extensions)
+.vscode/
+!.vscode/extensions.json
+
+# Deployment
+.firebase/
+.now
+.vercel
+.netlify
+
+# Mac
+.AppleDouble
+.LSOverride
+
+# Windows
+*.lnk
+
+# Linux
+.directory
+
+# Package manager lock files (optional - uncomment if you want to commit them)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Playwright/Cypress test artifacts
+.test-results/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# E2E tests
+.e2e/
+cypress/screenshots/
+cypress/videos/
+
+# API keys and secrets
+.secrets
+secrets.json
+*.key
+*.pem
+
+# Development server
+.eslint-cache
+.cache-loader
+
+# Misc development
+.awcache
+.rpt2_cache
+.rts2_cache_cjs
+.rts2_cache_esm
+.rts2_cache_umd
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Output of npm pack
+*.tgz
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+
+# MacOS
+.DS_Store
+._*
+.localized
+
+skills-lock.json
+
+# feature-video-recorder generated media + scratch (videos, audio, slides, baked frames)
+output
+output/
+_work/
+_hybrid_work/
+_multi_work/
+bg_baked.png
+*.window_raw.mp4
+narration.mp3
+narration.srt
