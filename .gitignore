@@ -268,4 +268,13 @@ secrets.json
 
 skills-lock.json
 
+# feature-video-recorder generated media + scratch (videos, audio, slides, baked frames)
 output
+output/
+_work/
+_hybrid_work/
+_multi_work/
+bg_baked.png
+*.window_raw.mp4
+narration.mp3
+narration.srt
